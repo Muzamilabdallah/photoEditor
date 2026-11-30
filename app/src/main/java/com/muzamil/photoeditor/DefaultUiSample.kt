@@ -40,19 +40,22 @@ fun DefaultUiSample(onClose: (() -> Unit)? = null, startWithSamplePhoto: Boolean
         if (uri != null) pickedImageUri = uri
     }
 
-    if (startWithSamplePhoto) {
-        LaunchedEffect(Unit) {
-            if (state.editorState.backgroundBitmap == null) {
-                state.loadImage(withContext(Dispatchers.Default) { samplePhoto() })
-            }
-        }
-    }
-
+    // One effect decides the background, so a restore never loads two images.
+    // A picked photo (restored from saved state after rotation or process
+    // death) always wins; the sample is only for an editor with nothing picked.
+    // Loading into an empty editor keeps the restored edits; a second load
+    // would count as replacing the image and clear them.
     LaunchedEffect(pickedImageUri) {
-        val uri = pickedImageUri ?: return@LaunchedEffect
-        withContext(Dispatchers.IO) {
-            decodeEditableBitmap(context.contentResolver, uri)
-        }?.let(state::loadImage)
+        val uri = pickedImageUri
+        val bitmap = when {
+            uri != null -> withContext(Dispatchers.IO) {
+                decodeEditableBitmap(context.contentResolver, uri)
+            }
+            startWithSamplePhoto && state.editorState.backgroundBitmap == null ->
+                withContext(Dispatchers.Default) { samplePhoto() }
+            else -> null
+        } ?: return@LaunchedEffect
+        state.loadImage(bitmap)
     }
 
     PhotoEditor(
