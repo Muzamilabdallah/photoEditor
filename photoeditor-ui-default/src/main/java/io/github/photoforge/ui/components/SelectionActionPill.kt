@@ -33,6 +33,7 @@ import io.github.photoforge.ui.theme.PhotoEditorTheme
 import io.github.photoforge.ui.theme.darkPhotoEditorColors
 import io.github.photoforge.ui.theme.lightPhotoEditorColors
 import kotlin.math.roundToInt
+import androidx.compose.ui.semantics.Role
 
 /**
  * Places the [SelectionActionPill] anchored to the selected element's
@@ -140,7 +141,7 @@ private fun PillAction(
         modifier = Modifier
             .size(44.dp)
             .clip(CircleShape)
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

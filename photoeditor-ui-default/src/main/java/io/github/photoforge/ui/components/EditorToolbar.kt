@@ -124,7 +124,9 @@ private fun ToolTab(
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = label,
+                // The tab's text label below already names it; a description
+                // here would make screen readers say it twice.
+                contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(18.dp),
             )

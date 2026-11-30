@@ -14,6 +14,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
 import io.github.photoforge.domain.EditElement
 import kotlin.math.*
@@ -141,6 +147,15 @@ internal fun DraggableElement(
                     Modifier
                 }
             )
+            // Screen readers see each element as one labelled, selectable
+            // button ("Text: Hello", "Emoji 🔥", "Circle shape") instead of
+            // its raw glyphs. Double-tap selects it, like a tap.
+            .clearAndSetSemantics {
+                contentDescription = element.accessibilityLabel()
+                role = Role.Button
+                selected = isSelected
+                if (interactive) onClick(label = "Select") { onTap(); true }
+            }
             .drawWithContent {
                 drawContent()
                 if (isSelected) {
@@ -176,3 +191,11 @@ internal fun DraggableElement(
 
 private val SelectionStrokeWidth = 1.5.dp
 private val SelectionHandleRadius = 4.dp
+
+/** What a screen reader announces for [this] element. */
+internal fun EditElement.accessibilityLabel(): String = when (this) {
+    is EditElement.Text -> "Text: $text"
+    is EditElement.Emoji -> "Emoji $emoji"
+    is EditElement.Shape -> "${kind.name} shape"
+    is EditElement.Drawing -> "Drawing"
+}

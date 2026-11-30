@@ -43,13 +43,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val samplePhoto = intent.getBooleanExtra(EXTRA_SAMPLE_PHOTO, false)
         setContent {
-            var mode by rememberSaveable { mutableStateOf<String?>(null) }
+            var mode by rememberSaveable { mutableStateOf(if (samplePhoto) "default" else null) }
 
             BackHandler(enabled = mode != null) { mode = null }
 
             when (mode) {
-                "default" -> DefaultUiSample(onClose = { mode = null })
+                "default" -> DefaultUiSample(onClose = { mode = null }, startWithSamplePhoto = samplePhoto)
                 "customized" -> CustomizedUiSample(onClose = { mode = null })
                 "custom" -> CustomUiSample()
                 else -> ModeChooser(onPick = { mode = it })

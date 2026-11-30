@@ -29,7 +29,7 @@ import kotlinx.coroutines.withContext
  * edits (which the library's state saver retains on its own).
  */
 @Composable
-fun DefaultUiSample(onClose: (() -> Unit)? = null) {
+fun DefaultUiSample(onClose: (() -> Unit)? = null, startWithSamplePhoto: Boolean = false) {
     val context = LocalContext.current
     val state = rememberPhotoEditorState()
     var pickedImageUri by rememberSaveable { mutableStateOf<Uri?>(null) }
@@ -38,6 +38,14 @@ fun DefaultUiSample(onClose: (() -> Unit)? = null) {
         ActivityResultContracts.PickVisualMedia()
     ) { uri ->
         if (uri != null) pickedImageUri = uri
+    }
+
+    if (startWithSamplePhoto) {
+        LaunchedEffect(Unit) {
+            if (state.editorState.backgroundBitmap == null) {
+                state.loadImage(withContext(Dispatchers.Default) { samplePhoto() })
+            }
+        }
     }
 
     LaunchedEffect(pickedImageUri) {

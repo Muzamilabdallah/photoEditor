@@ -8,6 +8,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.dokka)
+    // Screenshot tests: record with `recordRoborazziDebug`, CI runs
+    // `verifyRoborazziDebug`. Reference images live in src/test/screenshots.
+    alias(libs.plugins.roborazzi)
+    alias(libs.plugins.baselineprofile)
 }
 
 // Project-level coordinates (not just publication-level) so the POM that
@@ -34,6 +38,28 @@ dokka {
             remoteUrl("https://github.com/Muzamilabdallah/photoEditor/tree/master/photoeditor-core/src/main/java")
             remoteLineSuffix.set("#L")
         }
+    }
+}
+
+roborazzi {
+    outputDir.set(file("src/test/screenshots"))
+}
+
+// Roborazzi's jars are built with a newer Kotlin than this project's 2.0
+// compiler reads by default. Only the unit-test compilation needs to read
+// them, so relax the check there — library code is compiled normally.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    if (name.contains("UnitTest")) {
+        compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+    }
+}
+
+baselineProfile {
+    // Keep only this library's classes from the profile recorded on the
+    // demo app (see :baselineprofile); it ships inside the AAR.
+    filter {
+        include("io.github.photoforge.**")
+        exclude("io.github.photoforge.ui.**")
     }
 }
 
@@ -126,6 +152,8 @@ mavenPublishing {
 }
 
 dependencies {
+    baselineProfile(project(":baselineprofile"))
+
     // Re-exported so consumers don't have to add Compose dependencies
     // themselves. Deliberately NO material3 here: core is UI-toolkit-agnostic
     // (canvas + engine + state only) — panels and theming live in
@@ -140,6 +168,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.unit)
 
     testImplementation(libs.junit)
+    // Screenshot tests (Roborazzi over Robolectric native graphics).
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     // Exporter pixel tests run renderEdits on the JVM with Robolectric's
     // native graphics (real Skia), so they check actual drawn pixels.
     testImplementation(libs.robolectric)

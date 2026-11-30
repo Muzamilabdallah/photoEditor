@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.baselineprofile)
 }
 
 android {
@@ -41,7 +42,13 @@ android {
     }
 }
 
+baselineProfile {
+    // The demo app is only the profile's driver; it doesn't need its own.
+    automaticGenerationDuringBuild = false
+}
+
 dependencies {
+    baselineProfile(project(":baselineprofile"))
     // Mode B: ui-default re-exports :photoeditor-core via `api`, so this one
     // dependency provides both. The custom-UI sample only uses core types.
     implementation(project(":photoeditor-ui-default"))

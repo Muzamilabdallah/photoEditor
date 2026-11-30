@@ -23,3 +23,4 @@ rootProject.name = "photoEditor"
 include(":app")
 include(":photoeditor-core")
 include(":photoeditor-ui-default")
+include(":baselineprofile")
