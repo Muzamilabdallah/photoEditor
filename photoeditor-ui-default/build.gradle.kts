@@ -8,6 +8,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.dokka)
+    // Screenshot tests: record with `recordRoborazziDebug`, CI runs
+    // `verifyRoborazziDebug`. Reference images live in src/test/screenshots.
+    alias(libs.plugins.roborazzi)
+    alias(libs.plugins.baselineprofile)
 }
 
 // Project-level coordinates (not just publication-level) so the POM that
@@ -34,6 +38,27 @@ dokka {
             remoteUrl("https://github.com/Muzamilabdallah/photoEditor/tree/master/photoeditor-ui-default/src/main/java")
             remoteLineSuffix.set("#L")
         }
+    }
+}
+
+roborazzi {
+    outputDir.set(file("src/test/screenshots"))
+}
+
+// Roborazzi's jars are built with a newer Kotlin than this project's 2.0
+// compiler reads by default. Only the unit-test compilation needs to read
+// them, so relax the check there — library code is compiled normally.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    if (name.contains("UnitTest")) {
+        compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+    }
+}
+
+baselineProfile {
+    // Keep only this library's classes from the profile recorded on the
+    // demo app (see :baselineprofile); it ships inside the AAR.
+    filter {
+        include("io.github.photoforge.ui.**")
     }
 }
 
@@ -66,6 +91,10 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
 }
@@ -118,6 +147,8 @@ mavenPublishing {
 }
 
 dependencies {
+    baselineProfile(project(":baselineprofile"))
+
     // `api` so Mode B consumers get core's types (PhotoEditorState,
     // EditorShape, ShapeToolState, …) transitively from this one artifact.
     // The generated POM declares photoeditor-core as a compile dependency.
@@ -132,4 +163,12 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    // Screenshot tests (Roborazzi over Robolectric native graphics).
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

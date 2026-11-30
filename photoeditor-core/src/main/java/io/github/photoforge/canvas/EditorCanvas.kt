@@ -38,6 +38,8 @@ import io.github.photoforge.domain.EditorTool
 import io.github.photoforge.domain.inRenderOrder
 import io.github.photoforge.export.buildSmoothDrawingPath
 import io.github.photoforge.geometry.ImageGeometry
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /**
  * The main editing surface. Shows the whole source bitmap (ContentScale.Fit,
@@ -111,7 +113,9 @@ internal fun EditorCanvas(
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
+                    .semantics { contentDescription = "Photo being edited" }
             )
 
             // Drawing gesture layer, sized to the image. Draws nothing itself;

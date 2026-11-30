@@ -41,6 +41,14 @@ new minor version. Saved editor state from 0.1.x is discarded on restore
   it used to ignore it.
 
 ### Added
+- **Accessibility:** TalkBack can find and select every text, emoji and shape
+  on the canvas (each is a labelled button, e.g. "Text: Hello"); the photo is
+  labelled; bottom tabs are no longer read twice; emoji grid cells say what
+  they do; top-bar buttons have 48dp touch targets.
+- **Baseline Profile** shipped in both AARs, so apps using PhotoForge open the
+  editor and run its first gestures without JIT warm-up.
+- Screenshot tests for the canvas and the built-in panels (Roborazzi), checked
+  in CI.
 - API reference (Dokka) on GitHub Pages for each release, and inside the
   javadoc jars on Maven Central.
 - The public API is locked down: both libraries compile with Kotlin's

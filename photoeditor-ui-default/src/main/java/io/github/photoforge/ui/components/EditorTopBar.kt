@@ -42,6 +42,7 @@ import io.github.photoforge.ui.theme.LocalPhotoEditorColors
 import io.github.photoforge.ui.theme.PhotoEditorTheme
 import io.github.photoforge.ui.theme.darkPhotoEditorColors
 import io.github.photoforge.ui.theme.lightPhotoEditorColors
+import androidx.compose.material3.minimumInteractiveComponentSize
 
 /**
  * The editor's top bar: a confirm (apply-and-save) button at the start and a
@@ -127,6 +128,8 @@ private fun ConfirmButton(onClick: () -> Unit) {
     val colors = LocalPhotoEditorColors.current
     Box(
         modifier = Modifier
+            // 48dp touch target around the 40dp visual (accessibility minimum).
+            .minimumInteractiveComponentSize()
             .size(40.dp)
             .background(colors.accent, CircleShape)
             .clickable(role = Role.Button, onClick = onClick),
@@ -157,6 +160,8 @@ private fun UtilityButton(
     )
     Box(
         modifier = Modifier
+            // 48dp touch target around the 36dp visual (accessibility minimum).
+            .minimumInteractiveComponentSize()
             .size(36.dp)
             .background(colors.surfaceVariant, CircleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),

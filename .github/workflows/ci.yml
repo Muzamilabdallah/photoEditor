@@ -27,11 +27,21 @@ jobs:
       - name: Unit tests
         run: ./gradlew :photoeditor-core:testDebugUnitTest :app:testDebugUnitTest
 
+      - name: Screenshots unchanged (re-record with recordRoborazziDebug if intended)
+        run: ./gradlew :photoeditor-core:verifyRoborazziDebug :photoeditor-ui-default:verifyRoborazziDebug
+
       - name: Lint
         run: ./gradlew :photoeditor-core:lintDebug :photoeditor-ui-default:lintDebug :app:lintDebug
 
       - name: Verify publishing
         run: ./gradlew :photoeditor-core:publishToMavenLocal :photoeditor-ui-default:publishToMavenLocal
+
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-diffs
+          path: '**/build/outputs/roborazzi/'
 
       - name: Upload lint reports
         if: failure()

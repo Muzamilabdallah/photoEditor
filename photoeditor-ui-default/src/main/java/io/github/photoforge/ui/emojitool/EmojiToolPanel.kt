@@ -31,6 +31,7 @@ import io.github.photoforge.ui.theme.PhotoEditorDefaults
 import io.github.photoforge.ui.theme.PhotoEditorTheme
 import io.github.photoforge.ui.theme.darkPhotoEditorColors
 import io.github.photoforge.ui.theme.lightPhotoEditorColors
+import androidx.compose.ui.semantics.Role
 
 /**
  * The Emoji tool's bottom panel: a grid of tappable emojis. Stateless —
@@ -80,7 +81,9 @@ public fun EmojiToolPanel(
                     modifier = Modifier
                         .size(48.dp)
                         .background(colors.surfaceVariant, shapes.control)
-                        .clickable { onEmojiSelected(emoji) },
+                        .clickable(onClickLabel = "Add to photo", role = Role.Button) {
+                            onEmojiSelected(emoji)
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

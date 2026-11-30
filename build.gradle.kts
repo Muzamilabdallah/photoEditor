@@ -12,11 +12,14 @@ plugins {
     // API reference site: `./gradlew :dokkaGenerate` → build/dokka/html,
     // both libraries in one site. Published to GitHub Pages by docs.yml.
     alias(libs.plugins.dokka)
+    alias(libs.plugins.roborazzi) apply false
+    alias(libs.plugins.android.test) apply false
+    alias(libs.plugins.baselineprofile) apply false
 }
 
 apiValidation {
     // The demo app isn't published.
-    ignoredProjects += "app"
+    ignoredProjects += listOf("app", "baselineprofile")
 }
 
 dependencies {
