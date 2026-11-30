@@ -41,6 +41,9 @@ new minor version. Saved editor state from 0.1.x is discarded on restore
   it used to ignore it.
 
 ### Added
+- **Demo APK on every GitHub Release** (`photoforge-demo-<version>.apk`), and
+  a "Try it with a sample photo" option in the demo app, so you can try the
+  editor without building anything or picking a photo.
 - **Accessibility:** TalkBack can find and select every text, emoji and shape
   on the canvas (each is a labelled button, e.g. "Text: Hello"); the photo is
   labelled; bottom tabs are no longer read twice; emoji grid cells say what

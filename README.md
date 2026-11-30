@@ -46,13 +46,17 @@ implementation("io.github.photoforge:photoforge-ui:0.2.0")
 
 ### Try the demo app
 
+**Download it:** every [GitHub Release](https://github.com/Muzamilabdallah/photoEditor/releases/latest) has the demo attached as `photoforge-demo-<version>.apk`; install it on any Android 7.0+ device. It's debug-signed, so to move to a newer demo, uninstall the old one first.
+
+**Or build it:**
+
 ```bash
 git clone https://github.com/Muzamilabdallah/photoEditor.git
 cd photoEditor
 ./gradlew :app:installDebug
 ```
 
-Launch "Photo Editor" from the app drawer and pick one of three samples: **Default UI** (Mode B, as shipped), **Customized default UI** (Mode B with a custom emoji list, a pastel swatch palette, and colors bridged from the app's `MaterialTheme`), or **Custom UI** (Mode A, a hand-rolled toolbar over core alone).
+Launch "PhotoForge Demo" from the app drawer. **Try it with a sample photo** opens the editor with a photo already loaded; otherwise pick one of three samples: **Default UI** (Mode B, as shipped), **Customized default UI** (Mode B with a custom emoji list, a pastel swatch palette, and colors bridged from the app's `MaterialTheme`), or **Custom UI** (Mode A, a hand-rolled toolbar over core alone).
 
 ## Mode B — the built-in editor
 
