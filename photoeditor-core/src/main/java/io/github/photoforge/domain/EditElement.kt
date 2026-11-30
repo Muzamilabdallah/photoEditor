@@ -22,19 +22,19 @@ import java.util.UUID
  *   **shorter side**. Using one length for both axes keeps circles round and
  *   makes a given value look the same on every photo, whatever its resolution.
  */
-sealed class EditElement {
-    abstract val id: String
-    abstract val zIndex: Int
+public sealed class EditElement {
+    public abstract val id: String
+    public abstract val zIndex: Int
 
     /** Element centre, as a fraction of the bitmap width. */
-    abstract val offsetRatioX: Float
+    public abstract val offsetRatioX: Float
 
     /** Element centre, as a fraction of the bitmap height. */
-    abstract val offsetRatioY: Float
-    abstract val rotation: Float
-    abstract val scale: Float
+    public abstract val offsetRatioY: Float
+    public abstract val rotation: Float
+    public abstract val scale: Float
 
-    data class Text(
+    public data class Text(
         override val id: String = UUID.randomUUID().toString(),
         val text: String,
         override val offsetRatioX: Float = 0.5f,
@@ -48,7 +48,7 @@ sealed class EditElement {
         override val zIndex: Int = 0
     ) : EditElement()
 
-    data class Emoji(
+    public data class Emoji(
         override val id: String = UUID.randomUUID().toString(),
         val emoji: String,
         override val offsetRatioX: Float = 0.5f,
@@ -60,7 +60,7 @@ sealed class EditElement {
         override val zIndex: Int = 0
     ) : EditElement()
 
-    data class Drawing(
+    public data class Drawing(
         override val id: String = UUID.randomUUID().toString(),
         /** Points as fractions of the bitmap's width (x) and height (y), each `0f..1f`. */
         val points: List<Offset>,
@@ -81,7 +81,7 @@ sealed class EditElement {
      * [strokeWidthRatio] are fractions of the bitmap's shorter side, so equal
      * width and height give a square box on any photo.
      */
-    data class Shape(
+    public data class Shape(
         override val id: String = UUID.randomUUID().toString(),
         val kind: EditorShape,
         override val offsetRatioX: Float = 0.5f,
@@ -97,28 +97,28 @@ sealed class EditElement {
         override val zIndex: Int = 0
     ) : EditElement()
 
-    companion object {
+    public companion object {
         /** Default text size: 7% of the shorter side. */
-        const val DefaultTextSizeRatio = 0.07f
+        public const val DefaultTextSizeRatio: Float = 0.07f
 
         /** Default emoji size: 12% of the shorter side. */
-        const val DefaultEmojiSizeRatio = 0.12f
+        public const val DefaultEmojiSizeRatio: Float = 0.12f
 
         /** Default freehand stroke: 0.6% of the shorter side. */
-        const val DefaultDrawingStrokeRatio = 0.006f
+        public const val DefaultDrawingStrokeRatio: Float = 0.006f
 
         /** Default shape outline: 0.8% of the shorter side. */
-        const val DefaultShapeStrokeRatio = 0.008f
+        public const val DefaultShapeStrokeRatio: Float = 0.008f
 
         /** Default shape box: a quarter of the shorter side, square. */
-        const val DefaultShapeSizeRatio = 0.25f
+        public const val DefaultShapeSizeRatio: Float = 0.25f
     }
 }
 
 /** The shape primitives the editor can place. */
-enum class EditorShape { Rect, Circle, Line, Triangle, Star, Heart, Arrow }
+public enum class EditorShape { Rect, Circle, Line, Triangle, Star, Heart, Arrow }
 
-data class EditorState(
+public data class EditorState(
     val elements: List<EditElement> = emptyList(),
     val backgroundBitmap: Bitmap? = null,
     val selectedElementId: String? = null,
@@ -137,16 +137,16 @@ data class EditorState(
     val error: EditorError? = null
 )
 
-sealed class EditorTool {
-    data object None : EditorTool()
-    data object Text : EditorTool()
-    data object Drawing : EditorTool()
+public sealed class EditorTool {
+    public data object None : EditorTool()
+    public data object Text : EditorTool()
+    public data object Drawing : EditorTool()
 
     /**
      * The Shape tool is active. Which shape (and style) is pending lives in
      * [EditorState.shapeTool] — single source of truth shared with any UI.
      */
-    data object Shape : EditorTool()
+    public data object Shape : EditorTool()
 }
 
 /**

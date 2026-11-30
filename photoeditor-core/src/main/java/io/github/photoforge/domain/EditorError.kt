@@ -8,17 +8,17 @@ package io.github.photoforge.domain
  * suspend `export…` functions return it inside their failed `Result` as an
  * [EditorException].
  */
-sealed interface EditorError {
+public sealed interface EditorError {
     /** There is no image loaded to export. */
-    data object NoImage : EditorError
+    public data object NoImage : EditorError
 
     /** Not enough memory to render the full-resolution result. */
-    data object OutOfMemory : EditorError
+    public data object OutOfMemory : EditorError
 
     /** Encoding or writing the file failed; [cause] has the details. */
-    data class ExportFailed(val cause: Throwable) : EditorError
+    public data class ExportFailed(val cause: Throwable) : EditorError
 }
 
 /** The exception carried by a failed export `Result`; [error] says what went wrong. */
-class EditorException(val error: EditorError) :
+public class EditorException(public val error: EditorError) :
     Exception(error.toString(), (error as? EditorError.ExportFailed)?.cause)

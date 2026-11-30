@@ -45,7 +45,7 @@ import io.github.photoforge.ui.theme.lightPhotoEditorColors
  * panel's layout language.
  */
 @Composable
-fun EmojiToolPanel(
+public fun EmojiToolPanel(
     onEmojiSelected: (String) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,

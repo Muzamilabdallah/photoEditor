@@ -64,7 +64,13 @@ gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>
 gpg --armor --export-secret-keys <KEY_ID> > signing-key.asc
 ```
 
-### 5. Add the repository secrets
+### 5. Turn on GitHub Pages for the API docs
+
+*Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+The **API docs** workflow then publishes the Dokka reference for every
+release tag to <https://muzamilabdallah.github.io/photoEditor/>.
+
+### 6. Add the repository secrets
 
 Store the four values as GitHub Actions secrets (each command prompts for the
 value; nothing ends up in your shell history):
@@ -105,7 +111,7 @@ safe. The workflow fails early with a clear error if any secret is missing.
    git push origin 0.2.0
    ```
 
-5. Watch the **Release** workflow under *Actions*. It checks that the tag
+5. Watch the **Release** and **API docs** workflows under *Actions*. It checks that the tag
    equals `VERSION_NAME`, runs the unit tests, publishes, and creates the
    GitHub Release. Artifacts usually show up on Maven Central within 10–30
    minutes.

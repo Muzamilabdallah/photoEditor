@@ -9,6 +9,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -21,7 +22,7 @@ import androidx.compose.ui.unit.dp
  * THEMING.md).
  */
 @Immutable
-data class PhotoEditorColors(
+public data class PhotoEditorColors(
     /** Panel background. */
     val surface: Color,
     /** Unselected chip background. */
@@ -42,13 +43,13 @@ data class PhotoEditorColors(
 )
 
 @Immutable
-data class PhotoEditorShapes(
+public data class PhotoEditorShapes(
     val panel: CornerBasedShape = RoundedCornerShape(16.dp),
     val chip: CornerBasedShape = RoundedCornerShape(12.dp),
     val control: CornerBasedShape = RoundedCornerShape(8.dp),
 )
 
-fun lightPhotoEditorColors(): PhotoEditorColors = PhotoEditorColors(
+public fun lightPhotoEditorColors(): PhotoEditorColors = PhotoEditorColors(
     surface = Color(0xFFFFFFFF),
     surfaceVariant = Color(0xFFF1F1F4),
     onSurface = Color(0xFF1A1B1E),
@@ -60,7 +61,7 @@ fun lightPhotoEditorColors(): PhotoEditorColors = PhotoEditorColors(
     outline = Color(0xFFE2E3E7),
 )
 
-fun darkPhotoEditorColors(): PhotoEditorColors = PhotoEditorColors(
+public fun darkPhotoEditorColors(): PhotoEditorColors = PhotoEditorColors(
     surface = Color(0xFF1C1D21),
     surfaceVariant = Color(0xFF2A2C31),
     onSurface = Color(0xFFE9EAEE),
@@ -72,9 +73,9 @@ fun darkPhotoEditorColors(): PhotoEditorColors = PhotoEditorColors(
     outline = Color(0xFF3A3C42),
 )
 
-val LocalPhotoEditorColors = staticCompositionLocalOf { lightPhotoEditorColors() }
+public val LocalPhotoEditorColors: ProvidableCompositionLocal<PhotoEditorColors> = staticCompositionLocalOf { lightPhotoEditorColors() }
 
-val LocalPhotoEditorShapes = staticCompositionLocalOf { PhotoEditorShapes() }
+public val LocalPhotoEditorShapes: ProvidableCompositionLocal<PhotoEditorShapes> = staticCompositionLocalOf { PhotoEditorShapes() }
 
 /**
  * Themes the default editor UI. All built-in components read [colors],
@@ -84,7 +85,7 @@ val LocalPhotoEditorShapes = staticCompositionLocalOf { PhotoEditorShapes() }
  * Material.
  */
 @Composable
-fun PhotoEditorTheme(
+public fun PhotoEditorTheme(
     colors: PhotoEditorColors = if (isSystemInDarkTheme()) darkPhotoEditorColors()
     else lightPhotoEditorColors(),
     typography: PhotoEditorTypography = PhotoEditorTypography(),

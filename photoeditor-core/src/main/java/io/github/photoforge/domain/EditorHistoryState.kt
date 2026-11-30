@@ -9,7 +9,7 @@ import androidx.compose.runtime.Immutable
  * custom UIs bind their undo/redo buttons to these flags.
  */
 @Immutable
-data class EditorHistoryState(
+public data class EditorHistoryState(
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
 )

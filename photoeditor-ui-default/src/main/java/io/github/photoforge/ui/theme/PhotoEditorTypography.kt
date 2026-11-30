@@ -1,6 +1,7 @@
 package io.github.photoforge.ui.theme
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -17,7 +18,7 @@ import androidx.compose.ui.unit.sp
  * Override the whole set via `PhotoEditorTheme(typography = ...)`.
  */
 @Immutable
-data class PhotoEditorTypography(
+public data class PhotoEditorTypography(
     /** Full-screen headings ("No image selected"). */
     val screenTitle: TextStyle = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Medium),
     /** Panel headers ("Shape", "Emoji"). */
@@ -36,4 +37,4 @@ data class PhotoEditorTypography(
     val button: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
 )
 
-val LocalPhotoEditorTypography = staticCompositionLocalOf { PhotoEditorTypography() }
+public val LocalPhotoEditorTypography: ProvidableCompositionLocal<PhotoEditorTypography> = staticCompositionLocalOf { PhotoEditorTypography() }
