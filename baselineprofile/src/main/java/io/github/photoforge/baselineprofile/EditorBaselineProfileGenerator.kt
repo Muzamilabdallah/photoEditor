@@ -29,14 +29,18 @@ class EditorBaselineProfileGenerator {
                 .putExtra("photoforge.sample", true)
         )
         device.waitForIdle()
-        val photo = device.wait(Until.findObject(By.desc("Photo being edited")), 5_000)
-            ?: error("Editor didn't open with the sample photo")
+        // Read the photo's on-screen rect once: UI objects go stale as soon as
+        // a panel opens, but the photo itself doesn't move.
+        val b = (device.wait(Until.findObject(By.desc("Photo being edited")), 5_000)
+            ?: error("Editor didn't open with the sample photo")).visibleBounds
 
         // Emoji: open the panel, pick the first one, drag it.
         device.tap(By.text("Emoji"))
-        device.wait(Until.findObject(By.text("😀")), 3_000)?.click()
-        device.wait(Until.findObject(By.descStartsWith("Emoji ")), 3_000)
-            ?.drag(android.graphics.Point(photo.visibleBounds.left + 150, photo.visibleBounds.top + 150), 20)
+        device.tap(By.text("😀"))
+        runCatching {
+            device.wait(Until.findObject(By.descStartsWith("Emoji ")), 3_000)
+                ?.drag(android.graphics.Point(b.left + 150, b.top + 150), 20)
+        }
 
         // Shape: open the panel, choose Circle, place it.
         device.tap(By.text("Shape"))
@@ -46,7 +50,6 @@ class EditorBaselineProfileGenerator {
         // Draw a couple of strokes across the photo.
         device.tap(By.text("Draw"))
         repeat(2) { i ->
-            val b = photo.visibleBounds
             device.swipe(b.left + 60, b.top + 60 + i * 80, b.right - 60, b.bottom - 60 - i * 80, 40)
         }
 
@@ -56,8 +59,16 @@ class EditorBaselineProfileGenerator {
         device.waitForIdle()
     }
 
+    /** Finds and clicks [selector], re-finding once if the UI re-laid out in between. */
     private fun UiDevice.tap(selector: androidx.test.uiautomator.BySelector) {
-        wait(Until.findObject(selector), 3_000)?.click()
-        waitForIdle()
+        repeat(2) {
+            try {
+                wait(Until.findObject(selector), 3_000)?.click()
+                waitForIdle()
+                return
+            } catch (_: androidx.test.uiautomator.StaleObjectException) {
+                waitForIdle()
+            }
+        }
     }
 }
