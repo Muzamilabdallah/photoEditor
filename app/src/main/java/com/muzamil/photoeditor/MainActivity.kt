@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
 
             when (mode) {
                 "default" -> DefaultUiSample(onClose = { mode = null }, startWithSamplePhoto = samplePhoto)
+                "sample" -> DefaultUiSample(onClose = { mode = null }, startWithSamplePhoto = true)
                 "customized" -> CustomizedUiSample(onClose = { mode = null })
                 "custom" -> CustomUiSample()
                 else -> ModeChooser(onPick = { mode = it })
@@ -70,8 +71,13 @@ private fun ModeChooser(onPick: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
         BasicText(
-            text = "photoeditor samples",
+            text = "PhotoForge samples",
             style = TextStyle(color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium),
+        )
+        ModeCard(
+            title = "Try it with a sample photo",
+            description = "The built-in editor with a photo already loaded — no picking needed.",
+            onClick = { onPick("sample") },
         )
         ModeCard(
             title = "Default UI (core + ui-default)",
