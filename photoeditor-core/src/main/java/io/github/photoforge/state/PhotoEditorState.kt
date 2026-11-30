@@ -56,7 +56,7 @@ import java.util.UUID
  * on restore. Undo/redo history is also not retained across recreation.
  */
 @Composable
-fun rememberPhotoEditorState(): PhotoEditorState {
+public fun rememberPhotoEditorState(): PhotoEditorState {
     val scope = rememberCoroutineScope()
     return rememberSaveable(saver = photoEditorStateSaver(scope)) {
         PhotoEditorState(scope)
@@ -70,31 +70,31 @@ fun rememberPhotoEditorState(): PhotoEditorState {
  * Create it with [rememberPhotoEditorState].
  */
 @Stable
-class PhotoEditorState internal constructor(
+public class PhotoEditorState internal constructor(
     private val scope: CoroutineScope,
     initial: EditorState = EditorState(),
 ) {
 
     /** The complete editor state driving the UI. Read-only from outside. */
-    var editorState: EditorState by mutableStateOf(initial)
+    public var editorState: EditorState by mutableStateOf(initial)
         private set
 
-    var canUndo: Boolean by mutableStateOf(false)
+    public var canUndo: Boolean by mutableStateOf(false)
         private set
 
-    var canRedo: Boolean by mutableStateOf(false)
+    public var canRedo: Boolean by mutableStateOf(false)
         private set
 
     /**
      * [canUndo] and [canRedo] bundled as one immutable value, for UIs that
      * take history availability as a single parameter (e.g. `EditorTopBar`).
      */
-    val historyState: EditorHistoryState by derivedStateOf {
+    public val historyState: EditorHistoryState by derivedStateOf {
         EditorHistoryState(canUndo = canUndo, canRedo = canRedo)
     }
 
     /** Location of the last successful save (uri string or file path), until acknowledged. */
-    var saveSuccess: String? by mutableStateOf(null)
+    public var saveSuccess: String? by mutableStateOf(null)
         private set
 
     /**
@@ -105,7 +105,7 @@ class PhotoEditorState internal constructor(
      * toolbars, handles drawn outside the canvas) to this rect; it tracks the
      * element through drags and transforms.
      */
-    var selectedElementBounds: Rect? by mutableStateOf(null)
+    public var selectedElementBounds: Rect? by mutableStateOf(null)
         private set
 
     /**
@@ -114,7 +114,7 @@ class PhotoEditorState internal constructor(
      * so nothing covers the image mid-gesture; it flips back to false as soon
      * as the finger lifts. Transient: not retained across process death.
      */
-    var isInteracting: Boolean by mutableStateOf(false)
+    public var isInteracting: Boolean by mutableStateOf(false)
         private set
 
     private val historyManager = HistoryManager().apply { initialize(initial.elements) }
@@ -125,7 +125,7 @@ class PhotoEditorState internal constructor(
 
     // ── Tool Selection ────────────────────────────────────────────────────────
 
-    fun selectTool(tool: EditorTool) {
+    public fun selectTool(tool: EditorTool) {
         selectedElementBounds = null
         update { it.copy(currentTool = tool, selectedElementId = null) }
     }
@@ -147,7 +147,7 @@ class PhotoEditorState internal constructor(
      * bitmap works; [io.github.photoforge.image.decodeEditableBitmap] is
      * still the recommended way to decode (it also caps the size).
      */
-    fun loadImage(
+    public fun loadImage(
         bitmap: Bitmap,
         keepEdits: Boolean = editorState.backgroundBitmap == null,
     ) {
@@ -177,7 +177,7 @@ class PhotoEditorState internal constructor(
      * Adds a text element and returns its id, so callers can immediately
      * [selectElement] it (e.g. to open a style panel bound to the new text).
      */
-    fun addText(text: String, position: Offset = Offset(0.5f, 0.5f)): String {
+    public fun addText(text: String, position: Offset = Offset(0.5f, 0.5f)): String {
         val element = EditElement.Text(
             text = text,
             offsetRatioX = position.x,
@@ -191,7 +191,7 @@ class PhotoEditorState internal constructor(
         return element.id
     }
 
-    fun updateTextContent(elementId: String, newText: String) {
+    public fun updateTextContent(elementId: String, newText: String) {
         updateElement(elementId) { el ->
             if (el is EditElement.Text) el.copy(text = newText) else el
         }
@@ -202,7 +202,7 @@ class PhotoEditorState internal constructor(
      * Updates the style for the next [addText]. [sizeRatio] is a fraction of
      * the image's shorter side (see [EditElement]).
      */
-    fun updateTextStyle(color: Color? = null, sizeRatio: Float? = null) {
+    public fun updateTextStyle(color: Color? = null, sizeRatio: Float? = null) {
         update {
             it.copy(
                 textColor = color ?: it.textColor,
@@ -212,7 +212,7 @@ class PhotoEditorState internal constructor(
     }
 
     /** Restyles the selected text; [fontSizeRatio] is a fraction of the image's shorter side. */
-    fun updateSelectedTextStyle(color: Color? = null, fontSizeRatio: Float? = null) {
+    public fun updateSelectedTextStyle(color: Color? = null, fontSizeRatio: Float? = null) {
         val id = editorState.selectedElementId ?: return
         updateElement(id) { el ->
             if (el is EditElement.Text) el.copy(
@@ -232,7 +232,7 @@ class PhotoEditorState internal constructor(
      * [selectElement] it (mirroring [addText], so a freshly placed emoji comes
      * up selected and ready to move/resize).
      */
-    fun addEmoji(emoji: String): String {
+    public fun addEmoji(emoji: String): String {
         val element = EditElement.Emoji(
             emoji = emoji,
             offsetRatioX = 0.5f,
@@ -244,7 +244,7 @@ class PhotoEditorState internal constructor(
     }
 
     /** Resizes the selected emoji; [sizeRatio] is a fraction of the image's shorter side. */
-    fun updateSelectedEmojiSize(sizeRatio: Float) {
+    public fun updateSelectedEmojiSize(sizeRatio: Float) {
         val id = editorState.selectedElementId ?: return
         updateElement(id) { el ->
             if (el is EditElement.Emoji) el.copy(sizeRatio = sizeRatio) else el
@@ -259,7 +259,7 @@ class PhotoEditorState internal constructor(
      * [addText]). Defaults to the tool's selected shape, so `addShape()` places
      * whatever the Shape panel shows.
      */
-    fun addShape(shape: EditorShape = editorState.shapeTool.selectedShape): String {
+    public fun addShape(shape: EditorShape = editorState.shapeTool.selectedShape): String {
         val s = editorState
         val element = EditElement.Shape(
             kind = shape,
@@ -273,7 +273,7 @@ class PhotoEditorState internal constructor(
     }
 
     /** Updates the Shape tool's pending style; nulls leave a field unchanged. */
-    fun updateShapeTool(
+    public fun updateShapeTool(
         shape: EditorShape? = null,
         color: Color? = null,
         strokeWidthRatio: Float? = null,
@@ -291,7 +291,7 @@ class PhotoEditorState internal constructor(
         }
     }
 
-    fun updateSelectedShapeStyle(
+    public fun updateSelectedShapeStyle(
         color: Color? = null,
         strokeWidthRatio: Float? = null,
         filled: Boolean? = null,
@@ -309,7 +309,7 @@ class PhotoEditorState internal constructor(
 
     // ── Drawing ───────────────────────────────────────────────────────────────
 
-    fun startDrawing(startPoint: Offset) {
+    public fun startDrawing(startPoint: Offset) {
         commitIfChanged()
         val s = editorState
         update {
@@ -329,7 +329,7 @@ class PhotoEditorState internal constructor(
      * per drag event, including historical samples) so each gesture event
      * costs a single state update regardless of how many points it carries.
      */
-    fun continueDrawing(points: List<Offset>) {
+    public fun continueDrawing(points: List<Offset>) {
         if (points.isEmpty()) return
         update { s ->
             val last = s.elements.lastOrNull() as? EditElement.Drawing ?: return@update s
@@ -337,7 +337,7 @@ class PhotoEditorState internal constructor(
         }
     }
 
-    fun finishDrawing() {
+    public fun finishDrawing() {
         commitIfChanged()
     }
 
@@ -345,7 +345,7 @@ class PhotoEditorState internal constructor(
      * Updates the style for the next freehand stroke. [strokeWidthRatio] is a
      * fraction of the image's shorter side (see [EditElement]).
      */
-    fun updateDrawingStyle(color: Color? = null, strokeWidthRatio: Float? = null) {
+    public fun updateDrawingStyle(color: Color? = null, strokeWidthRatio: Float? = null) {
         update {
             it.copy(
                 drawingColor = color ?: it.drawingColor,
@@ -354,7 +354,7 @@ class PhotoEditorState internal constructor(
         }
     }
 
-    fun updateSelectedDrawingStyle(color: Color? = null, strokeWidthRatio: Float? = null) {
+    public fun updateSelectedDrawingStyle(color: Color? = null, strokeWidthRatio: Float? = null) {
         val id = editorState.selectedElementId ?: return
         updateElement(id) { el ->
             if (el is EditElement.Drawing) el.copy(
@@ -374,7 +374,7 @@ class PhotoEditorState internal constructor(
      * driving transforms programmatically should call [commitPendingChanges]
      * afterwards.
      */
-    fun updateElementTransform(
+    public fun updateElementTransform(
         id: String,
         offsetRatioX: Float,
         offsetRatioY: Float,
@@ -411,7 +411,7 @@ class PhotoEditorState internal constructor(
 
     // ── Selection ─────────────────────────────────────────────────────────────
 
-    fun selectElement(elementId: String) {
+    public fun selectElement(elementId: String) {
         commitIfChanged()
         if (editorState.selectedElementId != elementId.ifEmpty { null }) {
             // Stale bounds belong to the previous selection; the canvas
@@ -421,7 +421,7 @@ class PhotoEditorState internal constructor(
         update { it.copy(selectedElementId = elementId.ifEmpty { null }) }
     }
 
-    fun deselectElement() {
+    public fun deselectElement() {
         commitIfChanged()
         selectedElementBounds = null
         update { it.copy(selectedElementId = null) }
@@ -440,7 +440,7 @@ class PhotoEditorState internal constructor(
      * new element's id (null if the id is unknown). Callers typically select
      * the returned id so contextual UI moves to the copy.
      */
-    fun duplicateElement(elementId: String): String? {
+    public fun duplicateElement(elementId: String): String? {
         val original = editorState.elements.firstOrNull { it.id == elementId } ?: return null
         val newId = UUID.randomUUID().toString()
         val newX = (original.offsetRatioX + DUPLICATE_NUDGE_RATIO).coerceAtMost(0.95f)
@@ -476,7 +476,7 @@ class PhotoEditorState internal constructor(
 
     // ── Delete ────────────────────────────────────────────────────────────────
 
-    fun deleteElement(elementId: String) {
+    public fun deleteElement(elementId: String) {
         commitIfChanged()
         if (editorState.selectedElementId == elementId) selectedElementBounds = null
         update {
@@ -489,13 +489,13 @@ class PhotoEditorState internal constructor(
         pushToHistory()
     }
 
-    fun deleteSelectedElement() {
+    public fun deleteSelectedElement() {
         editorState.selectedElementId?.let { deleteElement(it) }
     }
 
     // ── Clear All ─────────────────────────────────────────────────────────────
 
-    fun clearAll() {
+    public fun clearAll() {
         commitIfChanged()
         selectedElementBounds = null
         update { it.copy(elements = emptyList(), selectedElementId = null) }
@@ -510,9 +510,9 @@ class PhotoEditorState internal constructor(
      * when a continuous control settles, e.g. from `Slider.onValueChangeFinished`.
      * No-op when nothing changed.
      */
-    fun commitPendingChanges() = commitIfChanged()
+    public fun commitPendingChanges(): Unit = commitIfChanged()
 
-    fun undo() {
+    public fun undo() {
         // Un-committed edits become their own step first, so undo reverts
         // exactly those instead of silently discarding them.
         commitIfChanged()
@@ -523,7 +523,7 @@ class PhotoEditorState internal constructor(
         }
     }
 
-    fun redo() {
+    public fun redo() {
         // A pending edit is new work: committing it clears the redo stack
         // (standard behaviour) rather than letting redo overwrite it.
         commitIfChanged()
@@ -542,7 +542,7 @@ class PhotoEditorState internal constructor(
      * they are when called. Fails with [EditorError.NoImage] if no image is
      * loaded.
      */
-    suspend fun renderBitmap(): Result<Bitmap> {
+    public suspend fun renderBitmap(): Result<Bitmap> {
         val (bitmap, elements) = snapshotForExport() ?: return noImage()
         return exportResult { withContext(Dispatchers.Default) { renderEdits(bitmap, elements) } }
     }
@@ -554,7 +554,7 @@ class PhotoEditorState internal constructor(
      * calling coroutine cancels the export. Does not touch [EditorState.isLoading]
      * or [EditorState.error] — it's for your own coroutine and UI.
      */
-    suspend fun export(
+    public suspend fun export(
         context: Context,
         destination: SaveDestination = SaveDestination.Gallery(),
         format: ExportFormat = ExportFormat.Jpeg(),
@@ -567,7 +567,7 @@ class PhotoEditorState internal constructor(
      * Renders the edit and encodes it into [stream] in [format] — e.g. to
      * upload the bytes without writing a file. The stream is not closed.
      */
-    suspend fun exportTo(
+    public suspend fun exportTo(
         stream: OutputStream,
         format: ExportFormat = ExportFormat.Jpeg(),
     ): Result<Unit> {
@@ -582,7 +582,7 @@ class PhotoEditorState internal constructor(
      * [export] instead when you need the result in your own coroutine or
      * want the save to outlive the editor screen.
      */
-    fun saveEditedImage(
+    public fun saveEditedImage(
         context: Context,
         destination: SaveDestination = SaveDestination.Gallery(),
         format: ExportFormat = ExportFormat.Jpeg(),
@@ -606,11 +606,11 @@ class PhotoEditorState internal constructor(
     }
 
     /** Clears [EditorState.error], e.g. once your UI has shown it. */
-    fun clearError() {
+    public fun clearError() {
         update { it.copy(error = null) }
     }
 
-    fun clearSaveSuccess() {
+    public fun clearSaveSuccess() {
         saveSuccess = null
     }
 

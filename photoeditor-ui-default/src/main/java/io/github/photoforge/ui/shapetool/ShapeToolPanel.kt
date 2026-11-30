@@ -72,7 +72,7 @@ import kotlin.math.roundToInt
  * `PhotoEditorTheme(colors = …)` to restyle it.
  */
 @Composable
-fun ShapeToolPanel(
+public fun ShapeToolPanel(
     state: ShapeToolState,
     onShapeSelected: (EditorShape) -> Unit,
     onColorSelected: (Color) -> Unit,

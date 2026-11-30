@@ -60,7 +60,7 @@ import io.github.photoforge.ui.theme.lightPhotoEditorColors
  * `WindowInsets(0)` if an ancestor already applies these insets.
  */
 @Composable
-fun EditorTopBar(
+public fun EditorTopBar(
     historyState: EditorHistoryState,
     onConfirm: () -> Unit,
     onUndo: () -> Unit,

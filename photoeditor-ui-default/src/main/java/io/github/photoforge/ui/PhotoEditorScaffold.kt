@@ -30,7 +30,7 @@ import io.github.photoforge.ui.theme.LocalPhotoEditorColors
  * enabling edge-to-edge (or not) stays the host app's decision.
  */
 @Composable
-fun PhotoEditorScaffold(
+public fun PhotoEditorScaffold(
     state: PhotoEditorState,
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {

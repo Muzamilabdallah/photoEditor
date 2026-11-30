@@ -1,0 +1,465 @@
+public final class io/github/photoforge/canvas/EditorShapePaths {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/canvas/EditorShapePaths;
+	public final fun path (Lio/github/photoforge/domain/EditorShape;FF)Landroidx/compose/ui/graphics/Path;
+}
+
+public final class io/github/photoforge/canvas/PhotoEditorCanvasKt {
+	public static final fun PhotoEditorCanvas-FNF3uiM (Lio/github/photoforge/state/PhotoEditorState;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
+}
+
+public abstract class io/github/photoforge/domain/EditElement {
+	public static final field $stable I
+	public static final field Companion Lio/github/photoforge/domain/EditElement$Companion;
+	public static final field DefaultDrawingStrokeRatio F
+	public static final field DefaultEmojiSizeRatio F
+	public static final field DefaultShapeSizeRatio F
+	public static final field DefaultShapeStrokeRatio F
+	public static final field DefaultTextSizeRatio F
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getOffsetRatioX ()F
+	public abstract fun getOffsetRatioY ()F
+	public abstract fun getRotation ()F
+	public abstract fun getScale ()F
+	public abstract fun getZIndex ()I
+}
+
+public final class io/github/photoforge/domain/EditElement$Companion {
+}
+
+public final class io/github/photoforge/domain/EditElement$Drawing : io/github/photoforge/domain/EditElement {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;JFIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;JFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3-0d7_KjU ()J
+	public final fun component4 ()F
+	public final fun component5 ()I
+	public final fun copy-XO-JAsU (Ljava/lang/String;Ljava/util/List;JFI)Lio/github/photoforge/domain/EditElement$Drawing;
+	public static synthetic fun copy-XO-JAsU$default (Lio/github/photoforge/domain/EditElement$Drawing;Ljava/lang/String;Ljava/util/List;JFIILjava/lang/Object;)Lio/github/photoforge/domain/EditElement$Drawing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public fun getId ()Ljava/lang/String;
+	public fun getOffsetRatioX ()F
+	public fun getOffsetRatioY ()F
+	public final fun getPoints ()Ljava/util/List;
+	public fun getRotation ()F
+	public fun getScale ()F
+	public final fun getStrokeWidthRatio ()F
+	public fun getZIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditElement$Emoji : io/github/photoforge/domain/EditElement {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;FFFFFI)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;FFFFFIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun component7 ()F
+	public final fun component8 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;FFFFFI)Lio/github/photoforge/domain/EditElement$Emoji;
+	public static synthetic fun copy$default (Lio/github/photoforge/domain/EditElement$Emoji;Ljava/lang/String;Ljava/lang/String;FFFFFIILjava/lang/Object;)Lio/github/photoforge/domain/EditElement$Emoji;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEmoji ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getOffsetRatioX ()F
+	public fun getOffsetRatioY ()F
+	public fun getRotation ()F
+	public fun getScale ()F
+	public final fun getSizeRatio ()F
+	public fun getZIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditElement$Shape : io/github/photoforge/domain/EditElement {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/photoforge/domain/EditorShape;FFFFFFJFZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/photoforge/domain/EditorShape;FFFFFFJFZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()F
+	public final fun component11 ()Z
+	public final fun component12 ()I
+	public final fun component2 ()Lio/github/photoforge/domain/EditorShape;
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun component7 ()F
+	public final fun component8 ()F
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-VRxQTpk (Ljava/lang/String;Lio/github/photoforge/domain/EditorShape;FFFFFFJFZI)Lio/github/photoforge/domain/EditElement$Shape;
+	public static synthetic fun copy-VRxQTpk$default (Lio/github/photoforge/domain/EditElement$Shape;Ljava/lang/String;Lio/github/photoforge/domain/EditorShape;FFFFFFJFZIILjava/lang/Object;)Lio/github/photoforge/domain/EditElement$Shape;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getFilled ()Z
+	public final fun getHeightRatio ()F
+	public fun getId ()Ljava/lang/String;
+	public final fun getKind ()Lio/github/photoforge/domain/EditorShape;
+	public fun getOffsetRatioX ()F
+	public fun getOffsetRatioY ()F
+	public fun getRotation ()F
+	public fun getScale ()F
+	public final fun getStrokeWidthRatio ()F
+	public final fun getWidthRatio ()F
+	public fun getZIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditElement$Text : io/github/photoforge/domain/EditElement {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;FFFFJFLandroidx/compose/ui/text/font/FontWeight;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;FFFFJFLandroidx/compose/ui/text/font/FontWeight;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun component7-0d7_KjU ()J
+	public final fun component8 ()F
+	public final fun component9 ()Landroidx/compose/ui/text/font/FontWeight;
+	public final fun copy-RFMEUTM (Ljava/lang/String;Ljava/lang/String;FFFFJFLandroidx/compose/ui/text/font/FontWeight;I)Lio/github/photoforge/domain/EditElement$Text;
+	public static synthetic fun copy-RFMEUTM$default (Lio/github/photoforge/domain/EditElement$Text;Ljava/lang/String;Ljava/lang/String;FFFFJFLandroidx/compose/ui/text/font/FontWeight;IILjava/lang/Object;)Lio/github/photoforge/domain/EditElement$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getFontSizeRatio ()F
+	public final fun getFontWeight ()Landroidx/compose/ui/text/font/FontWeight;
+	public fun getId ()Ljava/lang/String;
+	public fun getOffsetRatioX ()F
+	public fun getOffsetRatioY ()F
+	public fun getRotation ()F
+	public fun getScale ()F
+	public final fun getText ()Ljava/lang/String;
+	public fun getZIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorColors {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorColors;
+	public final fun getBlack-0d7_KjU ()J
+	public final fun getBlue-0d7_KjU ()J
+	public final fun getGreen-0d7_KjU ()J
+	public final fun getOrange-0d7_KjU ()J
+	public final fun getPalette ()Ljava/util/List;
+	public final fun getPurple-0d7_KjU ()J
+	public final fun getRed-0d7_KjU ()J
+	public final fun getWhite-0d7_KjU ()J
+	public final fun getYellow-0d7_KjU ()J
+}
+
+public abstract interface class io/github/photoforge/domain/EditorError {
+}
+
+public final class io/github/photoforge/domain/EditorError$ExportFailed : io/github/photoforge/domain/EditorError {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Throwable;)V
+	public final fun component1 ()Ljava/lang/Throwable;
+	public final fun copy (Ljava/lang/Throwable;)Lio/github/photoforge/domain/EditorError$ExportFailed;
+	public static synthetic fun copy$default (Lio/github/photoforge/domain/EditorError$ExportFailed;Ljava/lang/Throwable;ILjava/lang/Object;)Lio/github/photoforge/domain/EditorError$ExportFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCause ()Ljava/lang/Throwable;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorError$NoImage : io/github/photoforge/domain/EditorError {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorError$NoImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorError$OutOfMemory : io/github/photoforge/domain/EditorError {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorError$OutOfMemory;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorException : java/lang/Exception {
+	public static final field $stable I
+	public fun <init> (Lio/github/photoforge/domain/EditorError;)V
+	public final fun getError ()Lio/github/photoforge/domain/EditorError;
+}
+
+public final class io/github/photoforge/domain/EditorHistoryState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZZ)V
+	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Lio/github/photoforge/domain/EditorHistoryState;
+	public static synthetic fun copy$default (Lio/github/photoforge/domain/EditorHistoryState;ZZILjava/lang/Object;)Lio/github/photoforge/domain/EditorHistoryState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorShape : java/lang/Enum {
+	public static final field Arrow Lio/github/photoforge/domain/EditorShape;
+	public static final field Circle Lio/github/photoforge/domain/EditorShape;
+	public static final field Heart Lio/github/photoforge/domain/EditorShape;
+	public static final field Line Lio/github/photoforge/domain/EditorShape;
+	public static final field Rect Lio/github/photoforge/domain/EditorShape;
+	public static final field Star Lio/github/photoforge/domain/EditorShape;
+	public static final field Triangle Lio/github/photoforge/domain/EditorShape;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/photoforge/domain/EditorShape;
+	public static fun values ()[Lio/github/photoforge/domain/EditorShape;
+}
+
+public final class io/github/photoforge/domain/EditorState {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/util/List;Landroid/graphics/Bitmap;Ljava/lang/String;Lio/github/photoforge/domain/EditorTool;JFJFLio/github/photoforge/domain/ShapeToolState;ZLio/github/photoforge/domain/EditorError;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;Landroid/graphics/Bitmap;Ljava/lang/String;Lio/github/photoforge/domain/EditorTool;JFJFLio/github/photoforge/domain/ShapeToolState;ZLio/github/photoforge/domain/EditorError;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component10 ()Z
+	public final fun component11 ()Lio/github/photoforge/domain/EditorError;
+	public final fun component2 ()Landroid/graphics/Bitmap;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lio/github/photoforge/domain/EditorTool;
+	public final fun component5-0d7_KjU ()J
+	public final fun component6 ()F
+	public final fun component7-0d7_KjU ()J
+	public final fun component8 ()F
+	public final fun component9 ()Lio/github/photoforge/domain/ShapeToolState;
+	public final fun copy-B0Zmj_c (Ljava/util/List;Landroid/graphics/Bitmap;Ljava/lang/String;Lio/github/photoforge/domain/EditorTool;JFJFLio/github/photoforge/domain/ShapeToolState;ZLio/github/photoforge/domain/EditorError;)Lio/github/photoforge/domain/EditorState;
+	public static synthetic fun copy-B0Zmj_c$default (Lio/github/photoforge/domain/EditorState;Ljava/util/List;Landroid/graphics/Bitmap;Ljava/lang/String;Lio/github/photoforge/domain/EditorTool;JFJFLio/github/photoforge/domain/ShapeToolState;ZLio/github/photoforge/domain/EditorError;ILjava/lang/Object;)Lio/github/photoforge/domain/EditorState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackgroundBitmap ()Landroid/graphics/Bitmap;
+	public final fun getCurrentTool ()Lio/github/photoforge/domain/EditorTool;
+	public final fun getDrawingColor-0d7_KjU ()J
+	public final fun getDrawingStrokeWidthRatio ()F
+	public final fun getElements ()Ljava/util/List;
+	public final fun getError ()Lio/github/photoforge/domain/EditorError;
+	public final fun getSelectedElementId ()Ljava/lang/String;
+	public final fun getShapeTool ()Lio/github/photoforge/domain/ShapeToolState;
+	public final fun getTextColor-0d7_KjU ()J
+	public final fun getTextSizeRatio ()F
+	public fun hashCode ()I
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/photoforge/domain/EditorTool {
+	public static final field $stable I
+}
+
+public final class io/github/photoforge/domain/EditorTool$Drawing : io/github/photoforge/domain/EditorTool {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorTool$Drawing;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorTool$None : io/github/photoforge/domain/EditorTool {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorTool$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorTool$Shape : io/github/photoforge/domain/EditorTool {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorTool$Shape;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/EditorTool$Text : io/github/photoforge/domain/EditorTool {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/domain/EditorTool$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/domain/ShapeToolState {
+	public static final field $stable I
+	public synthetic fun <init> (Lio/github/photoforge/domain/EditorShape;JFZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/photoforge/domain/EditorShape;JFZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/photoforge/domain/EditorShape;
+	public final fun component2-0d7_KjU ()J
+	public final fun component3 ()F
+	public final fun component4 ()Z
+	public final fun copy-RPmYEkk (Lio/github/photoforge/domain/EditorShape;JFZ)Lio/github/photoforge/domain/ShapeToolState;
+	public static synthetic fun copy-RPmYEkk$default (Lio/github/photoforge/domain/ShapeToolState;Lio/github/photoforge/domain/EditorShape;JFZILjava/lang/Object;)Lio/github/photoforge/domain/ShapeToolState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSelectedColor-0d7_KjU ()J
+	public final fun getSelectedShape ()Lio/github/photoforge/domain/EditorShape;
+	public final fun getStrokeWidthRatio ()F
+	public fun hashCode ()I
+	public final fun isFilled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/photoforge/export/ExportFormat {
+	public abstract fun getExtension ()Ljava/lang/String;
+	public abstract fun getMimeType ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/export/ExportFormat$Jpeg : io/github/photoforge/export/ExportFormat {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun copy (I)Lio/github/photoforge/export/ExportFormat$Jpeg;
+	public static synthetic fun copy$default (Lio/github/photoforge/export/ExportFormat$Jpeg;IILjava/lang/Object;)Lio/github/photoforge/export/ExportFormat$Jpeg;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getExtension ()Ljava/lang/String;
+	public fun getMimeType ()Ljava/lang/String;
+	public final fun getQuality ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/export/ExportFormat$Png : io/github/photoforge/export/ExportFormat {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/photoforge/export/ExportFormat$Png;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getExtension ()Ljava/lang/String;
+	public fun getMimeType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/export/ExportFormat$Webp : io/github/photoforge/export/ExportFormat {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IZ)V
+	public synthetic fun <init> (IZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Z
+	public final fun copy (IZ)Lio/github/photoforge/export/ExportFormat$Webp;
+	public static synthetic fun copy$default (Lio/github/photoforge/export/ExportFormat$Webp;IZILjava/lang/Object;)Lio/github/photoforge/export/ExportFormat$Webp;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getExtension ()Ljava/lang/String;
+	public final fun getLossless ()Z
+	public fun getMimeType ()Ljava/lang/String;
+	public final fun getQuality ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/export/ImageExporterKt {
+	public static final fun renderEdits (Landroid/graphics/Bitmap;Ljava/util/List;)Landroid/graphics/Bitmap;
+	public static final fun saveEditedImage (Landroid/content/Context;Landroid/graphics/Bitmap;Ljava/util/List;Lio/github/photoforge/export/SaveDestination;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun saveEditedImage$default (Landroid/content/Context;Landroid/graphics/Bitmap;Ljava/util/List;Lio/github/photoforge/export/SaveDestination;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun writeEditedImage (Landroid/graphics/Bitmap;Ljava/util/List;Ljava/io/OutputStream;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun writeEditedImage$default (Landroid/graphics/Bitmap;Ljava/util/List;Ljava/io/OutputStream;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/photoforge/export/SaveDestination {
+}
+
+public final class io/github/photoforge/export/SaveDestination$File : io/github/photoforge/export/SaveDestination {
+	public static final field $stable I
+	public fun <init> (Ljava/io/File;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;)Lio/github/photoforge/export/SaveDestination$File;
+	public static synthetic fun copy$default (Lio/github/photoforge/export/SaveDestination$File;Ljava/io/File;ILjava/lang/Object;)Lio/github/photoforge/export/SaveDestination$File;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/export/SaveDestination$Gallery : io/github/photoforge/export/SaveDestination {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/photoforge/export/SaveDestination$Gallery;
+	public static synthetic fun copy$default (Lio/github/photoforge/export/SaveDestination$Gallery;Ljava/lang/String;ILjava/lang/Object;)Lio/github/photoforge/export/SaveDestination$Gallery;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSubFolder ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/photoforge/image/BitmapDecodingKt {
+	public static final fun decodeEditableBitmap (Landroid/content/ContentResolver;Landroid/net/Uri;)Landroid/graphics/Bitmap;
+}
+
+public final class io/github/photoforge/state/PhotoEditorState {
+	public static final field $stable I
+	public static final field DUPLICATE_NUDGE_RATIO F
+	public final fun addEmoji (Ljava/lang/String;)Ljava/lang/String;
+	public final fun addShape (Lio/github/photoforge/domain/EditorShape;)Ljava/lang/String;
+	public static synthetic fun addShape$default (Lio/github/photoforge/state/PhotoEditorState;Lio/github/photoforge/domain/EditorShape;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun addText-Uv8p0NA (Ljava/lang/String;J)Ljava/lang/String;
+	public static synthetic fun addText-Uv8p0NA$default (Lio/github/photoforge/state/PhotoEditorState;Ljava/lang/String;JILjava/lang/Object;)Ljava/lang/String;
+	public final fun clearAll ()V
+	public final fun clearError ()V
+	public final fun clearSaveSuccess ()V
+	public final fun commitPendingChanges ()V
+	public final fun continueDrawing (Ljava/util/List;)V
+	public final fun deleteElement (Ljava/lang/String;)V
+	public final fun deleteSelectedElement ()V
+	public final fun deselectElement ()V
+	public final fun duplicateElement (Ljava/lang/String;)Ljava/lang/String;
+	public final fun export-BWLJW6A (Landroid/content/Context;Lio/github/photoforge/export/SaveDestination;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun export-BWLJW6A$default (Lio/github/photoforge/state/PhotoEditorState;Landroid/content/Context;Lio/github/photoforge/export/SaveDestination;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun exportTo-0E7RQCE (Ljava/io/OutputStream;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun exportTo-0E7RQCE$default (Lio/github/photoforge/state/PhotoEditorState;Ljava/io/OutputStream;Lio/github/photoforge/export/ExportFormat;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun finishDrawing ()V
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getEditorState ()Lio/github/photoforge/domain/EditorState;
+	public final fun getHistoryState ()Lio/github/photoforge/domain/EditorHistoryState;
+	public final fun getSaveSuccess ()Ljava/lang/String;
+	public final fun getSelectedElementBounds ()Landroidx/compose/ui/geometry/Rect;
+	public final fun isInteracting ()Z
+	public final fun loadImage (Landroid/graphics/Bitmap;Z)V
+	public static synthetic fun loadImage$default (Lio/github/photoforge/state/PhotoEditorState;Landroid/graphics/Bitmap;ZILjava/lang/Object;)V
+	public final fun redo ()V
+	public final fun renderBitmap-IoAF18A (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun saveEditedImage (Landroid/content/Context;Lio/github/photoforge/export/SaveDestination;Lio/github/photoforge/export/ExportFormat;)V
+	public static synthetic fun saveEditedImage$default (Lio/github/photoforge/state/PhotoEditorState;Landroid/content/Context;Lio/github/photoforge/export/SaveDestination;Lio/github/photoforge/export/ExportFormat;ILjava/lang/Object;)V
+	public final fun selectElement (Ljava/lang/String;)V
+	public final fun selectTool (Lio/github/photoforge/domain/EditorTool;)V
+	public final fun startDrawing-k-4lQ0M (J)V
+	public final fun undo ()V
+	public final fun updateDrawingStyle-fRWUv9g (Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;)V
+	public static synthetic fun updateDrawingStyle-fRWUv9g$default (Lio/github/photoforge/state/PhotoEditorState;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;ILjava/lang/Object;)V
+	public final fun updateElementTransform (Ljava/lang/String;FFFF)V
+	public final fun updateSelectedDrawingStyle-fRWUv9g (Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;)V
+	public static synthetic fun updateSelectedDrawingStyle-fRWUv9g$default (Lio/github/photoforge/state/PhotoEditorState;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;ILjava/lang/Object;)V
+	public final fun updateSelectedEmojiSize (F)V
+	public final fun updateSelectedShapeStyle-oJZG2nU (Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;Ljava/lang/Boolean;)V
+	public static synthetic fun updateSelectedShapeStyle-oJZG2nU$default (Lio/github/photoforge/state/PhotoEditorState;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;Ljava/lang/Boolean;ILjava/lang/Object;)V
+	public final fun updateSelectedTextStyle-fRWUv9g (Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;)V
+	public static synthetic fun updateSelectedTextStyle-fRWUv9g$default (Lio/github/photoforge/state/PhotoEditorState;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;ILjava/lang/Object;)V
+	public final fun updateShapeTool-bMF-p3s (Lio/github/photoforge/domain/EditorShape;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;Ljava/lang/Boolean;)V
+	public static synthetic fun updateShapeTool-bMF-p3s$default (Lio/github/photoforge/state/PhotoEditorState;Lio/github/photoforge/domain/EditorShape;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;Ljava/lang/Boolean;ILjava/lang/Object;)V
+	public final fun updateTextContent (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun updateTextStyle-fRWUv9g (Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;)V
+	public static synthetic fun updateTextStyle-fRWUv9g$default (Lio/github/photoforge/state/PhotoEditorState;Landroidx/compose/ui/graphics/Color;Ljava/lang/Float;ILjava/lang/Object;)V
+}
+
+public final class io/github/photoforge/state/PhotoEditorStateKt {
+	public static final fun rememberPhotoEditorState (Landroidx/compose/runtime/Composer;I)Lio/github/photoforge/state/PhotoEditorState;
+}
+

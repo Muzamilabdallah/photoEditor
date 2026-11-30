@@ -1,0 +1,51 @@
+name: API docs
+
+# Builds the Dokka API reference and publishes it to GitHub Pages for every
+# release tag, so the published docs always match a released version.
+# Run it by hand (Actions → API docs → Run workflow) to republish.
+# One-time setup: Settings → Pages → Source: "GitHub Actions" (RELEASING.md).
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the API reference
+        run: ./gradlew :dokkaGenerate
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/dokka/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

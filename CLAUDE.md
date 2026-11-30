@@ -24,6 +24,8 @@ All commands use the Gradle wrapper at the repo root. (If `java` isn't on PATH, 
 - Device tests: `./gradlew :photoeditor-core:connectedDebugAndroidTest` (hardware-bitmap export; needs a device)
 - Run a single unit test class: `./gradlew :photoeditor-core:testDebugUnitTest --tests "io.github.photoforge.geometry.ImageGeometryTest"` (append `.methodName` for one test)
 - Lint: `./gradlew :photoeditor-core:lintDebug :photoeditor-ui-default:lintDebug :app:lintDebug`
+- Public API: `./gradlew apiCheck` (CI) / `./gradlew apiDump` after an **intended** API change — commit the `api/*.api` diff with it. Both libraries use `explicitApi()`: every public declaration needs an explicit `public` and return type. Adding a field to a public `data class` changes `copy`/`componentN` and so the API (see `docs/decisions/0001-public-data-classes.md`).
+- API docs: `./gradlew :dokkaGenerate` → `build/dokka/html` (both libraries); the javadoc jars on Central contain the same Dokka output.
 - Clean: `./gradlew clean`
 
 ## Architecture

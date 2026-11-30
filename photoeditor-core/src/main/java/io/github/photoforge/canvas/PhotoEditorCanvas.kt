@@ -44,7 +44,7 @@ import io.github.photoforge.state.rememberPhotoEditorState
  * the stroke or element being moved.
  */
 @Composable
-fun PhotoEditorCanvas(
+public fun PhotoEditorCanvas(
     state: PhotoEditorState = rememberPhotoEditorState(),
     modifier: Modifier = Modifier,
     selectionColor: Color = DefaultSelectionColor,

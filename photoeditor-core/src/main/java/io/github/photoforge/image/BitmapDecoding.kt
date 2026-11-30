@@ -27,7 +27,7 @@ private const val MAX_DECODE_DIMENSION = 4096
  * software on load — but won't be size-capped. Performs blocking IO; call
  * from a background dispatcher.
  */
-fun decodeEditableBitmap(contentResolver: ContentResolver, uri: Uri): Bitmap? = try {
+public fun decodeEditableBitmap(contentResolver: ContentResolver, uri: Uri): Bitmap? = try {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         val source = ImageDecoder.createSource(contentResolver, uri)
         ImageDecoder.decodeBitmap(source) { decoder, info, _ ->

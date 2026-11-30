@@ -19,6 +19,8 @@ Users overlay text, emoji, freehand drawings, and shapes (rect / circle / line /
 
 *The built-in UI (Mode B), as shipped by `photoforge-ui`.*
 
+**[API reference](https://muzamilabdallah.github.io/photoEditor/)** · [Changelog](CHANGELOG.md)
+
 ## Installation
 
 PhotoForge is on **Maven Central** — no extra repository needed (`mavenCentral()` is in every Android project by default). Pick one of two modes:

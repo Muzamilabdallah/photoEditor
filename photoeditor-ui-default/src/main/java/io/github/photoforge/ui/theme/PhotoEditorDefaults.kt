@@ -17,7 +17,7 @@ import io.github.photoforge.domain.EditorColors
  * the palette users draw, write, and outline shapes with. The two are
  * independent — restyling the chrome never changes what colors users can pick.
  */
-object PhotoEditorDefaults {
+public object PhotoEditorDefaults {
 
     /**
      * Curated emoji set for the built-in Emoji panel: universal staples plus
@@ -30,7 +30,7 @@ object PhotoEditorDefaults {
      * text-sticker shortcut. Pass your own list to `PhotoEditor(emojis = ...)`
      * or `EmojiToolPanel(emojis = ...)`.
      */
-    val emojis: List<String> = listOf(
+    public val emojis: List<String> = listOf(
         // Faces
         "😀", "😂", "😍", "😎", "🤩", "🥰", "🥳", "😢", "😡", "😱", "🤔", "😴",
         // Hearts & energy
@@ -50,13 +50,13 @@ object PhotoEditorDefaults {
      * default to the same colors. Any list works; swatch contrast is computed
      * per color, not enumerated.
      */
-    val swatchColors: List<Color> = EditorColors.Palette
+    public val swatchColors: List<Color> = EditorColors.Palette
 
     /** The editor-native light color set, same as [lightPhotoEditorColors]. */
-    fun lightColors(): PhotoEditorColors = lightPhotoEditorColors()
+    public fun lightColors(): PhotoEditorColors = lightPhotoEditorColors()
 
     /** The editor-native dark color set, same as [darkPhotoEditorColors]. */
-    fun darkColors(): PhotoEditorColors = darkPhotoEditorColors()
+    public fun darkColors(): PhotoEditorColors = darkPhotoEditorColors()
 
     /**
      * Opt-in bridge from the host app's Material theme: maps a [ColorScheme]
@@ -68,7 +68,7 @@ object PhotoEditorDefaults {
      * ```
      */
     @Composable
-    fun colorsFromMaterialTheme(
+    public fun colorsFromMaterialTheme(
         scheme: ColorScheme = MaterialTheme.colorScheme,
     ): PhotoEditorColors = PhotoEditorColors(
         surface = scheme.surfaceContainer,

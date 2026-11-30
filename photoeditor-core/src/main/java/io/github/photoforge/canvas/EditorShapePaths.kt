@@ -16,9 +16,9 @@ import kotlin.math.sin
  * `io.github.photoforge.export` mirror these geometries around the origin
  * instead.
  */
-object EditorShapePaths {
+public object EditorShapePaths {
 
-    fun path(shape: EditorShape, width: Float, height: Float): Path = when (shape) {
+    public fun path(shape: EditorShape, width: Float, height: Float): Path = when (shape) {
         EditorShape.Rect -> Path().apply {
             addRect(Rect(0f, 0f, width, height))
         }

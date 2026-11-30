@@ -41,6 +41,11 @@ new minor version. Saved editor state from 0.1.x is discarded on restore
   it used to ignore it.
 
 ### Added
+- API reference (Dokka) on GitHub Pages for each release, and inside the
+  javadoc jars on Maven Central.
+- The public API is locked down: both libraries compile with Kotlin's
+  explicit API mode, and a binary-compatibility baseline (`api/*.api`) is
+  checked in CI, so no API change ships unnoticed.
 - Published to Maven Central (signed), with a tag-triggered release workflow
   that also creates the GitHub Release from this file. See RELEASING.md.
 - **Suspend export API on `PhotoEditorState`** that returns a `Result` instead

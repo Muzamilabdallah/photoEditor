@@ -5,20 +5,20 @@ import android.os.Build
 import java.io.OutputStream
 
 /** The file format an edit is exported in. */
-sealed interface ExportFormat {
-    val mimeType: String
-    val extension: String
+public sealed interface ExportFormat {
+    public val mimeType: String
+    public val extension: String
 
     /** JPEG at [quality] (0–100). No transparency. */
-    data class Jpeg(val quality: Int = 95) : ExportFormat {
-        override val mimeType get() = "image/jpeg"
-        override val extension get() = "jpg"
+    public data class Jpeg(val quality: Int = 95) : ExportFormat {
+        override val mimeType: String get() = "image/jpeg"
+        override val extension: String get() = "jpg"
     }
 
     /** Lossless PNG. */
-    data object Png : ExportFormat {
-        override val mimeType get() = "image/png"
-        override val extension get() = "png"
+    public data object Png : ExportFormat {
+        override val mimeType: String get() = "image/png"
+        override val extension: String get() = "png"
     }
 
     /**
@@ -26,9 +26,9 @@ sealed interface ExportFormat {
      * platform has a single WebP mode: [quality] 100 gives lossless, anything
      * lower lossy, and [lossless] is ignored.
      */
-    data class Webp(val quality: Int = 95, val lossless: Boolean = false) : ExportFormat {
-        override val mimeType get() = "image/webp"
-        override val extension get() = "webp"
+    public data class Webp(val quality: Int = 95, val lossless: Boolean = false) : ExportFormat {
+        override val mimeType: String get() = "image/webp"
+        override val extension: String get() = "webp"
     }
 }
 

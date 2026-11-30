@@ -85,7 +85,7 @@ import io.github.photoforge.ui.theme.lightPhotoEditorColors
  * surface by itself — driving [PhotoEditorState] from your own controls.
  */
 @Composable
-fun PhotoEditor(
+public fun PhotoEditor(
     modifier: Modifier = Modifier,
     bitmap: Bitmap? = null,
     state: PhotoEditorState = rememberPhotoEditorState(),

@@ -49,7 +49,7 @@ import kotlin.math.sin
  * preview and this export agree at any screen size, and lets you export from
  * a worker or a test without a laid-out editor.
  */
-fun renderEdits(source: Bitmap, elements: List<EditElement>): Bitmap {
+public fun renderEdits(source: Bitmap, elements: List<EditElement>): Bitmap {
     val result = source.copy(Bitmap.Config.ARGB_8888, true)
     val canvas = Canvas(result)
     val bitmapW = result.width.toFloat()
@@ -142,7 +142,7 @@ fun renderEdits(source: Bitmap, elements: List<EditElement>): Bitmap {
  * @return the saved image: a `content://` uri for MediaStore saves (API 29+),
  *         a `file://` uri otherwise.
  */
-suspend fun Context.saveEditedImage(
+public suspend fun Context.saveEditedImage(
     backgroundBitmap: Bitmap,
     elements: List<EditElement>,
     destination: SaveDestination = SaveDestination.Gallery(),
@@ -161,12 +161,12 @@ suspend fun Context.saveEditedImage(
  * [format] — e.g. to upload the bytes without writing a file. The stream is
  * not closed. Runs on [Dispatchers.Default]; throws on failure.
  */
-suspend fun writeEditedImage(
+public suspend fun writeEditedImage(
     backgroundBitmap: Bitmap,
     elements: List<EditElement>,
     stream: OutputStream,
     format: ExportFormat = ExportFormat.Jpeg(),
-) = withContext(Dispatchers.Default) {
+): Unit = withContext(Dispatchers.Default) {
     val resultBitmap = renderEdits(backgroundBitmap, elements)
     try {
         if (!format.compress(resultBitmap, stream)) throw IOException("Encoding as $format failed")

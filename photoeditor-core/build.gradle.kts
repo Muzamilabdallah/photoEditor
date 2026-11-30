@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.maven.publish)
+    alias(libs.plugins.dokka)
 }
 
 // Project-level coordinates (not just publication-level) so the POM that
@@ -17,6 +18,24 @@ plugins {
 group = if (System.getenv("JITPACK") == "true") "com.github.Muzamilabdallah"
         else providers.gradleProperty("GROUP").get()
 version = providers.gradleProperty("VERSION_NAME").get()
+
+kotlin {
+    // Every public declaration must say so: nothing becomes public API by
+    // accident. Pairs with the binary-compatibility check (apiCheck).
+    explicitApi()
+}
+
+dokka {
+    moduleName.set("photoforge-core")
+    dokkaSourceSets.configureEach {
+        // "Source" links in the docs point at this file on GitHub.
+        sourceLink {
+            localDirectory.set(file("src/main/java"))
+            remoteUrl("https://github.com/Muzamilabdallah/photoEditor/tree/master/photoeditor-core/src/main/java")
+            remoteLineSuffix.set("#L")
+        }
+    }
+}
 
 android {
     // Distinct from `:app` and `:photoeditor-ui-default` namespaces so AGP
@@ -67,7 +86,8 @@ mavenPublishing {
     coordinates(project.group.toString(), artifactId, project.version.toString())
     configure(
         AndroidSingleVariantLibrary(
-            javadocJar = JavadocJar.Empty(),   // Central requires one; the KDoc ships in sources
+            // The Dokka HTML docs, so javadoc.io and IDEs can show them.
+            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
             sourcesJar = SourcesJar.Sources(),
             variant = "release",
         )

@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.Color
  * Held in [EditorState.shapeTool]; mutate it through
  * `PhotoEditorState.updateShapeTool`.
  */
-data class ShapeToolState(
+public data class ShapeToolState(
     val selectedShape: EditorShape = EditorShape.Rect,
     val selectedColor: Color = EditorColors.Red,
     /**
