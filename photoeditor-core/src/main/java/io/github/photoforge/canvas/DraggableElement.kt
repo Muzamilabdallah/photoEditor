@@ -115,7 +115,9 @@ internal fun DraggableElement(
             val centerY = element.offsetRatioY * parentHeight
             Rect(centerX - halfW, centerY - halfH, centerX + halfW, centerY + halfH)
         }
-        LaunchedEffect(bounds) {
+        // Keyed on the callback too: the canvas swaps it when the photo moves,
+        // and the element's own bounds alone wouldn't notice.
+        LaunchedEffect(bounds, onSelectedBoundsChanged) {
             if (childWidth > 0 && childHeight > 0) onSelectedBoundsChanged(bounds)
         }
     }
