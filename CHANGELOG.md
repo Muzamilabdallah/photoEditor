@@ -75,6 +75,9 @@ new minor version. Saved editor state from 0.1.x is discarded on restore
   for custom continuous controls.
 
 ### Fixed
+- The selected element's action pill (and `selectedElementBounds`) follows
+  the photo when the canvas changes size, e.g. after the keyboard closes; it
+  used to stay where the photo had been.
 - **Multi-line text is exported** (it used to be drawn as one line), and
   long text wraps at 90% of the image width in both the preview and the file.
   Lines are centred; Arabic and other right-to-left text lays out RTL; font

@@ -86,8 +86,12 @@ internal fun EditorCanvas(
 
     // Elements report bounds relative to the image box; the public contract
     // (PhotoEditorState.selectedElementBounds) is in canvas-container pixels.
-    val reportBounds: (Rect) -> Unit = { bounds ->
-        onSelectedBoundsChanged(bounds.translate(imageOffset.x.toFloat(), imageOffset.y.toFloat()))
+    // A new lambda whenever the photo moves within the canvas (e.g. the band
+    // shrinks while the keyboard is up), so elements re-report and the
+    // published bounds follow the photo even when the element itself didn't
+    // change.
+    val reportBounds: (Rect) -> Unit = remember(imageOffset, onSelectedBoundsChanged) {
+        { bounds -> onSelectedBoundsChanged(bounds.translate(imageOffset.x.toFloat(), imageOffset.y.toFloat())) }
     }
 
     Box(
