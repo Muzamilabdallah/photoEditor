@@ -4,7 +4,9 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may break the API).
 
-## [Unreleased] — 0.2.0
+## [Unreleased]
+
+## [0.2.0] — 2026-12-08
 
 **The library is now PhotoForge, on Maven Central.**
 `io.github.photoforge:photoforge-core` and `io.github.photoforge:photoforge-ui`
@@ -111,5 +113,6 @@ new minor version. Saved editor state from 0.1.x is discarded on restore
 
 - Current published version (JitPack: `com.github.Muzamilabdallah`).
 
-[Unreleased]: https://github.com/Muzamilabdallah/photoEditor/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/Muzamilabdallah/photoEditor/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/Muzamilabdallah/photoEditor/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/Muzamilabdallah/photoEditor/releases/tag/0.1.1

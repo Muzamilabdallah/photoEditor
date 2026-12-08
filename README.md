@@ -36,7 +36,7 @@ implementation("io.github.photoforge:photoforge-ui:0.2.0")
 <details>
 <summary>Upgrading from 0.1.x (JitPack)</summary>
 
-0.1.x was published on JitPack as `com.github.Muzamilabdallah.photoEditor:photoeditor-core` / `photoeditor-ui-default`, with the Kotlin package `io.github.photoforge`. From 0.2.0 the library is **PhotoForge**: switch to the coordinates above, drop `maven("https://jitpack.io")` if nothing else needs it, and replace `io.github.photoforge` with `io.github.photoforge` in your imports. The JitPack coordinates keep working for 0.2.0 only, to give you time to move. 0.2.0 also changes the element model and some APIs — see [CHANGELOG.md](CHANGELOG.md).
+0.1.x was published on JitPack as `com.github.Muzamilabdallah.photoEditor:photoeditor-core` / `photoeditor-ui-default`, with the Kotlin package `com.muzamil.photoeditor`. From 0.2.0 the library is **PhotoForge**: switch to the coordinates above, drop `maven("https://jitpack.io")` if nothing else needs it, and replace `com.muzamil.photoeditor` with `io.github.photoforge` in your imports. The JitPack coordinates keep working for 0.2.0 only, to give you time to move. 0.2.0 also changes the element model and some APIs — see [CHANGELOG.md](CHANGELOG.md).
 </details>
 
 > **Pre-1.0.** The public API is still settling, so breaking changes can land in
