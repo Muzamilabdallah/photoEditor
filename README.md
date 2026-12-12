@@ -150,6 +150,10 @@ See `app/src/main/java/com/muzamil/photoeditor/` for all three working samples: 
 
 The default UI is styled entirely by `PhotoEditorTheme` design tokens (`PhotoEditorColors`, `PhotoEditorShapes`) — override a handful of colors to rebrand it, or replace individual panels while keeping the rest. See [THEMING.md](THEMING.md).
 
+## How it's built
+
+PhotoForge is developed with AI assistance (Claude). Every change goes through a reviewed pull request and must pass CI before it merges: unit tests, pixel tests of the exporter, screenshot tests of the canvas and panels, lint, and a public-API compatibility check.
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
