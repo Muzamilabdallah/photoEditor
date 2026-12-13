@@ -6,6 +6,15 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-13
+
+### Fixed
+- **TalkBack now announces freehand drawings.** Each stroke is read as its
+  colour, roughly where it is on the photo and which one it is, for example
+  "Yellow drawing, top right, 1 of 6". Before, strokes were skipped, so a
+  screen-reader user couldn't tell they were there. Drawings stay
+  announce-only: they can't be selected or moved, so there's no action.
+
 ## [0.2.0] — 2026-12-08
 
 **The library is now PhotoForge, on Maven Central.**
@@ -113,6 +122,7 @@ new minor version. Saved editor state from 0.1.x is discarded on restore
 
 - Current published version (JitPack: `com.github.Muzamilabdallah`).
 
-[Unreleased]: https://github.com/Muzamilabdallah/photoEditor/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/Muzamilabdallah/photoEditor/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/Muzamilabdallah/photoEditor/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/Muzamilabdallah/photoEditor/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/Muzamilabdallah/photoEditor/releases/tag/0.1.1

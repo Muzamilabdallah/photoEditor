@@ -27,10 +27,10 @@ PhotoForge is on **Maven Central** — no extra repository needed (`mavenCentral
 
 ```kotlin
 // Mode A — canvas only, you build your own toolbar UI
-implementation("io.github.photoforge:photoforge-core:0.2.0")
+implementation("io.github.photoforge:photoforge-core:0.2.1")
 
 // Mode B — canvas + built-in panels (Shape, Text, Draw, Emoji)
-implementation("io.github.photoforge:photoforge-ui:0.2.0")
+implementation("io.github.photoforge:photoforge-ui:0.2.1")
 ```
 
 <details>

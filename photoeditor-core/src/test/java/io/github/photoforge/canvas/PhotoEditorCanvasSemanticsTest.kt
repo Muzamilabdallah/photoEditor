@@ -63,6 +63,22 @@ class PhotoEditorCanvasSemanticsTest {
     }
 
     @Test
+    fun `each drawing is announced with colour, area and position`() {
+        state.updateDrawingStyle(color = androidx.compose.ui.graphics.Color.Yellow)
+        state.startDrawing(Offset(0.8f, 0.1f))
+        state.continueDrawing(listOf(Offset(0.9f, 0.2f)))
+        state.finishDrawing()
+        state.updateDrawingStyle(color = androidx.compose.ui.graphics.Color.Red)
+        state.startDrawing(Offset(0.1f, 0.8f))
+        state.continueDrawing(listOf(Offset(0.2f, 0.9f)))
+        state.finishDrawing()
+        show()
+
+        compose.onNodeWithContentDescription("Yellow drawing, top right, 1 of 2").assertExists()
+        compose.onNodeWithContentDescription("Red drawing, bottom left, 2 of 2").assertExists()
+    }
+
+    @Test
     fun `selecting through accessibility selects the element`() {
         val id = state.addText("Hello")
         show()

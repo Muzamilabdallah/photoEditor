@@ -168,6 +168,10 @@ internal fun EditorCanvas(
             val parentWidth = imageSize.width
             val parentHeight = imageSize.height
             val sizeUnitPx = geometry.sizeUnitPx
+            // 1-based position of each drawing among the drawings, in paint
+            // order, for its accessibility label ("…, 2 of 5").
+            val drawingIds = elements.elements.inRenderOrder()
+                .filterIsInstance<EditElement.Drawing>().map { it.id }
             elements.elements.inRenderOrder().forEach { element ->
                 key(element.id) {
                     when (element) {
@@ -222,7 +226,15 @@ internal fun EditorCanvas(
                             )
                         }
 
-                        is EditElement.Drawing -> DrawingLayer(element, sizeUnitPx)
+                        is EditElement.Drawing -> DrawingLayer(
+                            element = element,
+                            sizeUnitPx = sizeUnitPx,
+                            label = drawingAccessibilityLabel(
+                                drawing = element,
+                                position = drawingIds.indexOf(element.id) + 1,
+                                count = drawingIds.size,
+                            ),
+                        )
                     }
                 }
             }
@@ -244,11 +256,18 @@ private fun Modifier.exactBox(size: IntSize, offset: IntOffset): Modifier =
 
 /**
  * One freehand stroke, painted at its own z-position among the overlays and
- * clipped to the image, as it will be in the exported bitmap.
+ * clipped to the image, as it will be in the exported bitmap. Screen readers
+ * announce it by [label] ("Yellow drawing, top right, 1 of 6"); it has no
+ * role or action, since strokes can't be selected or moved.
  */
 @Composable
-private fun DrawingLayer(element: EditElement.Drawing, sizeUnitPx: Float) {
-    Canvas(modifier = Modifier.fillMaxSize().clipToBounds()) {
+private fun DrawingLayer(element: EditElement.Drawing, sizeUnitPx: Float, label: String) {
+    Canvas(
+        modifier = Modifier
+            .fillMaxSize()
+            .clipToBounds()
+            .semantics { contentDescription = label }
+    ) {
         if (element.points.isEmpty()) return@Canvas
         // Same smoothing helper as the exporter; ratios scale to this box.
         val path = buildSmoothDrawingPath(element.points) { p ->
