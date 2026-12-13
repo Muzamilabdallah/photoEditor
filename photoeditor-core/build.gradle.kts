@@ -100,6 +100,9 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // The on-device test app; without it, new Android versions show an
+        // "built for an older version" dialog over the test screen.
+        targetSdk = 36
     }
 
 }
@@ -182,4 +185,9 @@ dependencies {
     // On-device checks for what Robolectric can't do (hardware bitmaps).
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    // TalkBack reachability checks read the real accessibility tree.
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    // Compose's test library pulls an Espresso too old for API 36+.
+    androidTestImplementation(libs.androidx.espresso.core)
 }

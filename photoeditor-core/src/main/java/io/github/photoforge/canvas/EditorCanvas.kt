@@ -30,6 +30,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import io.github.photoforge.domain.EditElement
@@ -169,9 +170,14 @@ internal fun EditorCanvas(
             val parentHeight = imageSize.height
             val sizeUnitPx = geometry.sizeUnitPx
             // 1-based position of each drawing among the drawings, in paint
-            // order, for its accessibility label ("…, 2 of 5").
-            val drawingIds = elements.elements.inRenderOrder()
-                .filterIsInstance<EditElement.Drawing>().map { it.id }
+            // order, for its accessibility label ("…, 2 of 5"). Rebuilt only
+            // when the element list changes.
+            val drawingPositions = remember(elements.elements) {
+                elements.elements.inRenderOrder()
+                    .filterIsInstance<EditElement.Drawing>()
+                    .withIndex()
+                    .associate { (index, drawing) -> drawing.id to index + 1 }
+            }
             elements.elements.inRenderOrder().forEach { element ->
                 key(element.id) {
                     when (element) {
@@ -226,15 +232,23 @@ internal fun EditorCanvas(
                             )
                         }
 
-                        is EditElement.Drawing -> DrawingLayer(
-                            element = element,
-                            sizeUnitPx = sizeUnitPx,
-                            label = drawingAccessibilityLabel(
-                                drawing = element,
-                                position = drawingIds.indexOf(element.id) + 1,
-                                count = drawingIds.size,
-                            ),
-                        )
+                        is EditElement.Drawing -> {
+                            DrawingLayer(element = element, sizeUnitPx = sizeUnitPx)
+                            // A finished stroke keeps the same points list, so
+                            // its bounds and label are reused, not recomputed
+                            // on every frame of the next stroke.
+                            val bounds = remember(element.points) { strokeBounds(element.points) }
+                            val position = drawingPositions.getValue(element.id)
+                            val count = drawingPositions.size
+                            val label = remember(element.color, bounds, position, count) {
+                                drawingAccessibilityLabel(element.color, bounds, position, count)
+                            }
+                            DrawingAccessibilityArea(
+                                bounds = bounds,
+                                paddingPx = element.strokeWidthRatio * sizeUnitPx / 2f,
+                                label = label,
+                            )
+                        }
                     }
                 }
             }
@@ -256,18 +270,12 @@ private fun Modifier.exactBox(size: IntSize, offset: IntOffset): Modifier =
 
 /**
  * One freehand stroke, painted at its own z-position among the overlays and
- * clipped to the image, as it will be in the exported bitmap. Screen readers
- * announce it by [label] ("Yellow drawing, top right, 1 of 6"); it has no
- * role or action, since strokes can't be selected or moved.
+ * clipped to the image, as it will be in the exported bitmap. It has no
+ * semantics: see [DrawingAccessibilityArea].
  */
 @Composable
-private fun DrawingLayer(element: EditElement.Drawing, sizeUnitPx: Float, label: String) {
-    Canvas(
-        modifier = Modifier
-            .fillMaxSize()
-            .clipToBounds()
-            .semantics { contentDescription = label }
-    ) {
+private fun DrawingLayer(element: EditElement.Drawing, sizeUnitPx: Float) {
+    Canvas(modifier = Modifier.fillMaxSize().clipToBounds()) {
         if (element.points.isEmpty()) return@Canvas
         // Same smoothing helper as the exporter; ratios scale to this box.
         val path = buildSmoothDrawingPath(element.points) { p ->
@@ -283,4 +291,39 @@ private fun DrawingLayer(element: EditElement.Drawing, sizeUnitPx: Float, label:
             ),
         )
     }
+}
+
+/**
+ * What screen readers find for one stroke: an invisible, non-interactive
+ * area covering just the stroke ([bounds] in bitmap ratios, grown by half
+ * the stroke width), announced as [label]. It has no role or action, since
+ * strokes can't be selected or moved.
+ *
+ * The label must not go on the full-size paint layer: Android leaves out
+ * any accessibility node that a later sibling completely covers, so one
+ * labelled full-size layer would hide the photo, earlier strokes and every
+ * element under it from TalkBack. A stroke-sized area only hides what the
+ * stroke itself covers.
+ */
+@Composable
+private fun DrawingAccessibilityArea(bounds: Rect, paddingPx: Float, label: String) {
+    Box(
+        modifier = Modifier
+            .layout { measurable, constraints ->
+                val width = constraints.maxWidth
+                val height = constraints.maxHeight
+                val left = (bounds.left * width - paddingPx).coerceIn(0f, width.toFloat())
+                val top = (bounds.top * height - paddingPx).coerceIn(0f, height.toFloat())
+                val right = (bounds.right * width + paddingPx).coerceIn(left, width.toFloat())
+                val bottom = (bounds.bottom * height + paddingPx).coerceIn(top, height.toFloat())
+                val placeable = measurable.measure(
+                    Constraints.fixed(
+                        (right - left).roundToInt().coerceAtLeast(1),
+                        (bottom - top).roundToInt().coerceAtLeast(1),
+                    )
+                )
+                layout(width, height) { placeable.place(left.roundToInt(), top.roundToInt()) }
+            }
+            .semantics { contentDescription = label }
+    )
 }

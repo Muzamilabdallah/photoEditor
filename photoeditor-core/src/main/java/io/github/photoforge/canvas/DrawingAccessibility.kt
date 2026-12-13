@@ -1,7 +1,8 @@
 package io.github.photoforge.canvas
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import io.github.photoforge.domain.EditElement
 
 /**
  * What a screen reader announces for a freehand stroke: its colour, roughly
@@ -9,16 +10,37 @@ import io.github.photoforge.domain.EditElement
  * A bare "drawing" tells someone who can't see the canvas nothing, and several
  * strokes would all sound the same.
  *
- * [position] is 1-based among the canvas's drawings in paint order; [count]
- * is how many there are.
+ * [bounds] is the stroke's [strokeBounds]; [position] is 1-based among the
+ * canvas's drawings in paint order; [count] is how many there are.
  */
 internal fun drawingAccessibilityLabel(
-    drawing: EditElement.Drawing,
+    color: Color,
+    bounds: Rect,
     position: Int,
     count: Int,
 ): String {
-    val colour = nearestColorName(drawing.color).replaceFirstChar { it.uppercase() }
-    return "$colour drawing, ${drawing.area()}, $position of $count"
+    val colour = nearestColorName(color).replaceFirstChar { it.uppercase() }
+    return "$colour drawing, ${area(bounds)}, $position of $count"
+}
+
+/**
+ * The box around a stroke's points, in bitmap ratios, found in one pass.
+ * Both the label and the stroke's accessibility area are built from it, so
+ * a long stroke is scanned once, not once per use.
+ */
+internal fun strokeBounds(points: List<Offset>): Rect {
+    if (points.isEmpty()) return Rect(0.5f, 0.5f, 0.5f, 0.5f)
+    var left = Float.POSITIVE_INFINITY
+    var top = Float.POSITIVE_INFINITY
+    var right = Float.NEGATIVE_INFINITY
+    var bottom = Float.NEGATIVE_INFINITY
+    for (p in points) {
+        if (p.x < left) left = p.x
+        if (p.x > right) right = p.x
+        if (p.y < top) top = p.y
+        if (p.y > bottom) bottom = p.y
+    }
+    return Rect(left, top, right, bottom)
 }
 
 /**
@@ -59,14 +81,13 @@ internal fun nearestColorName(color: Color): String {
 }
 
 /**
- * Where the stroke sits, as one of nine areas of the image ("top left",
- * "top", … "center", … "bottom right"), from the middle of its bounding box.
- * Points are bitmap ratios, so this doesn't depend on the screen.
+ * Where a stroke sits, as one of nine areas of the image ("top left",
+ * "top", … "center", … "bottom right"), from the middle of its [bounds].
+ * Bounds are bitmap ratios, so this doesn't depend on the screen.
  */
-internal fun EditElement.Drawing.area(): String {
-    if (points.isEmpty()) return "center"
-    val cx = (points.minOf { it.x } + points.maxOf { it.x }) / 2f
-    val cy = (points.minOf { it.y } + points.maxOf { it.y }) / 2f
+internal fun area(bounds: Rect): String {
+    val cx = bounds.center.x
+    val cy = bounds.center.y
     val column = when {
         cx < 1f / 3f -> "left"
         cx > 2f / 3f -> "right"

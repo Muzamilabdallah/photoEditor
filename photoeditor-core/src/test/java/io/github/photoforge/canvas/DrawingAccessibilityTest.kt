@@ -2,28 +2,36 @@ package io.github.photoforge.canvas
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import io.github.photoforge.domain.EditElement
+import androidx.compose.ui.geometry.Rect
 import io.github.photoforge.domain.EditorColors
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class DrawingAccessibilityTest {
 
-    private fun stroke(color: Color, vararg points: Pair<Float, Float>) = EditElement.Drawing(
-        points = points.map { (x, y) -> Offset(x, y) },
-        color = color,
-        strokeWidthRatio = 0.01f,
-    )
+    private fun bounds(vararg points: Pair<Float, Float>) =
+        strokeBounds(points.map { (x, y) -> Offset(x, y) })
 
     @Test
     fun `label names colour, area and position`() {
-        val sunRay = stroke(EditorColors.Yellow, 0.8f to 0.1f, 0.9f to 0.2f)
-        assertEquals("Yellow drawing, top right, 1 of 6", drawingAccessibilityLabel(sunRay, 1, 6))
+        val sunRay = bounds(0.8f to 0.1f, 0.9f to 0.2f)
+        assertEquals(
+            "Yellow drawing, top right, 1 of 6",
+            drawingAccessibilityLabel(EditorColors.Yellow, sunRay, 1, 6),
+        )
+    }
+
+    @Test
+    fun `bounds wrap every point of the stroke`() {
+        assertEquals(
+            Rect(0.1f, 0.2f, 0.7f, 0.9f),
+            bounds(0.4f to 0.2f, 0.1f to 0.5f, 0.7f to 0.9f, 0.3f to 0.3f),
+        )
     }
 
     @Test
     fun `area covers all nine regions`() {
-        fun at(x: Float, y: Float) = stroke(Color.Black, x to y).area()
+        fun at(x: Float, y: Float) = area(bounds(x to y))
         assertEquals("top left", at(0.1f, 0.1f))
         assertEquals("top", at(0.5f, 0.1f))
         assertEquals("top right", at(0.9f, 0.1f))
@@ -38,7 +46,7 @@ class DrawingAccessibilityTest {
     @Test
     fun `area uses the middle of the stroke, not its first point`() {
         // Starts top-left, ends bottom-right: the stroke crosses the middle.
-        assertEquals("center", stroke(Color.Black, 0.05f to 0.05f, 0.95f to 0.95f).area())
+        assertEquals("center", area(bounds(0.05f to 0.05f, 0.95f to 0.95f)))
     }
 
     @Test
